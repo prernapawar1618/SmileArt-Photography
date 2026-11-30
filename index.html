@@ -1,0 +1,2260 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Smile Art Photography — Immersive 3D Wedding & Editorial Portfolio
+    </title>
+    <meta
+      name="description"
+      content="Frame by frame, creating magic! Premium 3D wedding photography, cinematography, and editorial stories by Harshal Mahajan."
+    />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              editorial: {
+                bg: "#F9F6F0" /* Warm Ivory / Cream */,
+                card: "#F2EDE4",
+                surface: "#EAE4DD" /* Beige Accent */,
+                dark: "#1C1A17" /* Deep Charcoal */,
+                muted: "#635E56",
+                accent: "#8C7A6B" /* Earthy Taupe */,
+                gold: "#D4AF37" /* Subtle Warm Gold */,
+              },
+            },
+            fontFamily: {
+              serif: ['"Cormorant Garamond"', "Georgia", "serif"],
+              sans: ['"Plus Jakarta Sans"', '"Inter"', "sans-serif"],
+              accent: ['"Playfair Display"', "serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <!-- Google Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- FontAwesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+      ::selection {
+        background-color: #1c1a17;
+        color: #f9f6f0;
+      }
+      body {
+        background-color: #f9f6f0;
+        color: #1c1a17;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      .font-serif {
+        font-family: "Cormorant Garamond", serif;
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f9f6f0;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #d4af37;
+        border-radius: 3px;
+      }
+      /* Custom Cursor Lens Aura */
+      #magic-cursor {
+        pointer-events: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 44px;
+        height: 44px;
+        border: 1px solid rgba(212, 175, 55, 0.9);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        transition:
+          width 0.3s,
+          height 0.3s,
+          background-color 0.3s;
+        z-index: 99999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 8px;
+        letter-spacing: 2px;
+        color: #d4af37;
+        text-transform: uppercase;
+        opacity: 0;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        body:hover #magic-cursor {
+          opacity: 1;
+        }
+      }
+      /* Three.js WebGL Hero Canvas Container */
+      #webgl-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+      }
+      /* Respect prefers-reduced-motion */
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto !important;
+        }
+        *,
+        ::before,
+        ::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-editorial-bg text-editorial-dark antialiased">
+    <!-- Custom Interactive Cursor Lens -->
+    <div id="magic-cursor"><span>3D</span></div>
+
+    <!-- 1. CINEMATIC INTRO LOADER -->
+    <div
+      id="intro-screen"
+      class="fixed inset-0 bg-editorial-dark z-[10000] flex flex-col items-center justify-center text-editorial-bg px-6"
+    >
+      <div class="overflow-hidden mb-2">
+        <h1
+          id="intro-title"
+          class="font-serif italic text-4xl sm:text-7xl font-light tracking-widest text-editorial-gold translate-y-full opacity-0"
+        >
+          Smile Art Photography
+        </h1>
+      </div>
+      <div class="overflow-hidden mb-8">
+        <p
+          id="intro-subtitle"
+          class="text-xs uppercase tracking-[0.4em] text-editorial-bg/60 translate-y-full opacity-0"
+        >
+          Harshal Mahajan &bull; Photography & Cinematic Stories
+        </p>
+      </div>
+      <div class="w-64 h-[1px] bg-editorial-bg/20 relative overflow-hidden">
+        <div
+          id="intro-progress"
+          class="absolute inset-0 bg-editorial-gold w-0 transition-all duration-75"
+        ></div>
+      </div>
+    </div>
+
+    <!-- 2. NAVIGATION HEADER -->
+    <header
+      id="site-header"
+      class="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-5 px-6 md:px-12 bg-editorial-bg/90 backdrop-blur-md border-b border-editorial-dark/5"
+    >
+      <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <a href="#home" class="group flex flex-col">
+          <span
+            class="font-serif text-xl md:text-2xl font-medium tracking-wide group-hover:opacity-75 transition-opacity"
+            >SMILE ART</span
+          >
+          <span
+            class="text-[9px] uppercase tracking-[0.35em] text-editorial-muted -mt-1"
+            >Photography</span
+          >
+        </a>
+
+        <nav
+          class="hidden md:flex items-center space-x-8 text-xs uppercase tracking-[0.2em] font-medium text-editorial-dark"
+        >
+          <a
+            href="#home"
+            class="hover:text-editorial-gold transition-colors py-1"
+            >Home</a
+          >
+          <!-- <a
+            href="#story"
+            class="hover:text-editorial-gold transition-colors py-1"
+            >3D Story</a
+          > -->
+          <!-- <a
+            href="#polaroids"
+            class="hover:text-editorial-gold transition-colors py-1"
+            >3D Carousel</a
+          > -->
+          <!-- <a
+            href="#horizontal-gallery"
+            class="hover:text-editorial-gold transition-colors py-1"
+            >Gallery</a
+          > -->
+          <a
+            href="#portfolio"
+            class="hover:text-editorial-gold transition-colors py-1"
+            >Gallery</a
+          >
+          <a
+            href="#services"
+            class="hover:text-editorial-gold transition-colors py-1"
+            >Services</a
+          >
+          <a
+            href="#contact"
+            class="hover:text-editorial-gold transition-colors py-1"
+            >Contact</a
+          >
+        </nav>
+
+        <div class="hidden lg:flex items-center space-x-6">
+          <a
+            href="https://www.instagram.com/smileart_photographyy/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs uppercase tracking-[0.2em] text-editorial-muted hover:text-editorial-dark transition-colors"
+          >
+            <i class="fab fa-instagram mr-1 text-sm"></i> IG
+          </a>
+          <a
+            href="#contact"
+            class="text-xs uppercase tracking-[0.2em] px-5 py-2.5 bg-editorial-dark text-editorial-bg rounded-full hover:bg-editorial-accent transition-all duration-300"
+          >
+            Enquire Now
+          </a>
+        </div>
+
+        <button
+          id="menu-toggle"
+          class="md:hidden text-editorial-dark focus:outline-none p-2"
+          aria-label="Toggle Menu"
+        >
+          <i class="fas fa-bars text-xl"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div
+      id="mobile-menu"
+      class="fixed inset-0 bg-editorial-dark text-editorial-bg z-50 flex flex-col justify-center px-10 transition-all duration-300 opacity-0 pointer-events-none transform translate-y-4"
+    >
+      <button
+        id="menu-close"
+        class="absolute top-8 right-8 text-editorial-bg/70 hover:text-editorial-bg text-2xl focus:outline-none"
+        aria-label="Close Menu"
+      >
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="space-y-6 text-center">
+        <span
+          class="block font-serif italic text-editorial-gold text-lg tracking-widest mb-4"
+          >Smile Art</span
+        >
+        <a
+          href="#home"
+          class="mobile-nav-link block font-serif text-3xl hover:text-editorial-gold transition-colors"
+          >Home</a
+        >
+        <!-- <a
+          href="#story"
+          class="mobile-nav-link block font-serif text-3xl hover:text-editorial-gold transition-colors"
+          >3D Storytelling</a
+        >
+        <a
+          href="#polaroids"
+          class="mobile-nav-link block font-serif text-3xl hover:text-editorial-gold transition-colors"
+          >3D Carousel</a
+        > -->
+        <!-- <a
+          href="#horizontal-gallery"
+          class="mobile-nav-link block font-serif text-3xl hover:text-editorial-gold transition-colors"
+          >Gallery</a
+        > -->
+        <a
+          href="#portfolio"
+          class="mobile-nav-link block font-serif text-3xl hover:text-editorial-gold transition-colors"
+          >Gallery
+        </a>
+        <a
+          href="#services"
+          class="mobile-nav-link block font-serif text-3xl hover:text-editorial-gold transition-colors"
+          >Services</a
+        >
+        <a
+          href="#contact"
+          class="mobile-nav-link block font-serif text-3xl hover:text-editorial-gold transition-colors"
+          >Contact</a
+        >
+      </div>
+    </div>
+
+    <main>
+      <!-- 3. THREE.JS 3D HERO SECTION -->
+      <section
+        id="home"
+        class="relative min-h-screen flex items-center justify-center pt-28 pb-16 px-6 overflow-hidden"
+      >
+        <!-- Three.js WebGL Background Canvas -->
+        <div id="webgl-container"></div>
+
+        <div
+          class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10"
+        >
+          <div class="lg:col-span-8 space-y-6">
+            <!-- <div
+              class="inline-flex items-center space-x-3 bg-editorial-card/80 backdrop-blur-sm px-4 py-1.5 rounded-full border border-editorial-dark/5"
+            >
+              <span
+                class="w-2 h-2 rounded-full bg-editorial-gold animate-pulse"
+              ></span>
+              <span
+                class="text-[11px] uppercase tracking-[0.25em] font-medium text-editorial-muted"
+                >Immersive 3D Fine Art Wedding Stories</span
+              >
+            </div> -->
+            <h1
+              class="hero-heading font-serif text-5xl sm:text-7xl lg:text-8xl font-light tracking-tight leading-[1.05]"
+            >
+              Frame by frame, <br />
+              <span class="italic font-normal text-editorial-accent"
+                >creating magic.</span
+              >
+            </h1>
+            <p
+              class="hero-sub text-editorial-muted text-base sm:text-lg max-w-xl font-light leading-relaxed"
+            >
+              Step into an interactive gallery exhibition. Led by Harshal
+              Mahajan, Smile Art Photography turns your timeless celebrations
+              into living cinematic dimensions.
+            </p>
+            <div class="hero-btns flex flex-wrap items-center gap-4 pt-4">
+              <a
+                href="#portfolio"
+                class="px-8 py-4 bg-editorial-dark text-editorial-bg text-xs uppercase tracking-[0.2em] rounded-full hover:bg-editorial-accent transition-all duration-300 shadow-sm"
+              >
+                Explore Portfolio
+              </a>
+              <a
+                href="#contact"
+                class="px-8 py-4 border border-editorial-dark/20 text-editorial-dark text-xs uppercase tracking-[0.2em] rounded-full hover:border-editorial-dark hover:bg-editorial-card transition-all duration-300"
+              >
+                Book Consultation
+              </a>
+            </div>
+          </div>
+          <div class="lg:col-span-4"></div>
+        </div>
+      </section>
+
+      <!-- Marquee Brand Strip -->
+      <div
+        class="py-6 bg-editorial-card border-y border-editorial-dark/5 overflow-hidden whitespace-nowrap"
+      >
+        <div
+          class="inline-flex space-x-12 animate-[marquee_25s_linear_infinite] text-xs uppercase tracking-[0.3em] text-editorial-muted"
+        >
+          <span>✦ 3D Wedding Photography</span>
+          <span>✦ Cinematic Visualizer</span>
+          <span>✦ Bridal Portraits</span>
+          <span>✦ Couple Photoshoots</span>
+          <span>✦ Engagement Stories</span>
+          <span>✦ Baby Showers</span>
+          <span>✦ Official Events</span>
+          <span>✦ 3D Wedding Photography</span>
+          <span>✦ Cinematic Visualizer</span>
+          <span>✦ Bridal Portraits</span>
+        </div>
+      </div>
+
+      <!-- 4. 3D & SCROLL STORYTELLING -->
+      <section
+        id="story"
+        class="py-28 px-6 md:px-12 max-w-7xl mx-auto overflow-hidden"
+      >
+        <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+          <span class="text-xs uppercase tracking-[0.3em] text-editorial-gold"
+            >Dimensional Depth</span
+          >
+          <h2 class="font-serif text-4xl sm:text-6xl font-light">
+            Storytelling
+          </h2>
+          <p class="text-editorial-muted text-sm font-light">
+            Our best storyies
+          </p>
+        </div>
+
+        <div
+          class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-24 split-row"
+        >
+          <div
+            class="lg:col-span-6 split-text opacity-0 transform -translate-x-12 transition-all duration-1000"
+          >
+            <span
+              class="text-xs uppercase tracking-[0.3em] text-editorial-gold block mb-2"
+              >Chapter I &bull; The Vows</span
+            >
+            <h3 class="font-serif text-3xl sm:text-4xl font-light mb-4">
+              Unspoken Glances & Sacred Rituals
+            </h3>
+            <p class="text-editorial-muted font-light leading-relaxed mb-6">
+              Every wedding unfolds like an epic film in 3D perspective. We
+              capture raw tears, authentic laughter, and sacred promises that
+              define your legacy.
+            </p>
+            <a
+              href="#contact"
+              class="text-xs uppercase tracking-[0.2em] font-medium inline-flex items-center group"
+            >
+              Inquire About Wedding Coverage
+              <i
+                class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"
+              ></i>
+            </a>
+          </div>
+          <div
+            class="lg:col-span-6 split-img opacity-0 transform translate-x-12 transition-all duration-1000"
+          >
+            <div
+              class="img-zoom-container rounded-xl overflow-hidden h-[420px] shadow-2xl magic-frame"
+              data-caption="Sacred Rituals"
+            >
+              <img
+                src="Prewedding1.jpg"
+                alt="Sacred Vows"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center split-row"
+        >
+          <div
+            class="lg:col-span-6 order-2 lg:order-1 split-img opacity-0 transform -translate-x-12 transition-all duration-1000"
+          >
+            <div
+              class="img-zoom-container rounded-xl overflow-hidden h-[420px] shadow-2xl magic-frame"
+              data-caption="Golden Hour Romance"
+            >
+              <img
+                src="prewedding2.jpg"
+                alt="Pre-Wedding Romance"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+          <div class="lg:col-span-1 order-3 lg:order-2"></div>
+          <div
+            class="lg:col-span-5 order-1 lg:order-3 split-text opacity-0 transform translate-x-12 transition-all duration-1000"
+          >
+            <span
+              class="text-xs uppercase tracking-[0.3em] text-editorial-gold block mb-2"
+              >Chapter II &bull; The Romance</span
+            >
+            <h3 class="font-serif text-3xl sm:text-4xl font-light mb-4">
+              Golden Hour Whispers
+            </h3>
+            <p class="text-editorial-muted font-light leading-relaxed mb-6">
+              Pre-wedding cinematography designed to mirror classic cinematic
+              romance in immersive depth. Set against majestic landscapes or
+              urban light.
+            </p>
+            <a
+              href="#contact"
+              class="text-xs uppercase tracking-[0.2em] font-medium inline-flex items-center group"
+            >
+              Book Pre-Wedding Session
+              <i
+                class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"
+              ></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 3D ROTATING POLAROID CAROUSEL -->
+      <section
+        id="polaroids"
+        class="py-28 bg-editorial-surface/30 border-y border-editorial-dark/5 overflow-hidden relative"
+      >
+        <div class="max-w-7xl mx-auto px-6 md:px-12 mb-16 text-center">
+          <span
+            class="text-xs uppercase tracking-[0.3em] text-editorial-gold block mb-2"
+            >Interactive Carousel</span
+          >
+          <h2 class="font-serif text-4xl sm:text-6xl font-light">
+            Photo Exhibition
+          </h2>
+          <p class="text-editorial-muted text-sm max-w-xl mx-auto font-light">
+            Drag, swipe or click to rotate through Harshal Mahajan's curated
+            memory stack in 3D space.
+          </p>
+        </div>
+
+        <div
+          class="max-w-4xl mx-auto relative h-[480px] flex items-center justify-center cursor-grab active:cursor-grabbing"
+          id="polaroid-carousel-container"
+        >
+          <!-- Polaroid Card 1 -->
+          <div
+            class="polaroid-item absolute bg-white p-4 pb-12 shadow-2xl rounded-sm w-72 sm:w-80 transition-transform duration-300 select-none"
+            data-index="0"
+            style="transform: translate(-180px, 0px) rotate(-8deg) scale(0.9)"
+          >
+            <div class="h-72 overflow-hidden bg-editorial-dark mb-3">
+              <img
+                src="preweding3.jpg"
+                alt="Mountain Romance"
+                class="w-full h-full object-cover pointer-events-none"
+              />
+            </div>
+            <p
+              class="font-serif italic text-center text-editorial-dark text-lg"
+            >
+              Mountain Horizon Story
+            </p>
+            <span
+              class="block text-[9px] uppercase tracking-widest text-center text-editorial-muted mt-1"
+              >Pre-Wedding &bull; 01</span
+            >
+          </div>
+          <!-- Polaroid Card 2 -->
+          <div
+            class="polaroid-item absolute bg-white p-4 pb-12 shadow-2xl rounded-sm w-72 sm:w-80 transition-transform duration-300 select-none z-20"
+            data-index="1"
+            style="transform: translate(0px, -20px) rotate(0deg) scale(1)"
+          >
+            <div class="h-72 overflow-hidden bg-editorial-dark mb-3">
+              <img
+                src="Enghand.jpg"
+                alt="Bridal Portrait"
+                class="w-full h-full object-cover pointer-events-none"
+              />
+            </div>
+            <p
+              class="font-serif italic text-center text-editorial-dark text-lg"
+            >
+              Radiance in Silk
+            </p>
+            <span
+              class="block text-[9px] uppercase tracking-widest text-center text-editorial-muted mt-1"
+              >Bridal &bull; 02</span
+            >
+          </div>
+          <!-- Polaroid Card 3 -->
+          <div
+            class="polaroid-item absolute bg-white p-4 pb-12 shadow-2xl rounded-sm w-72 sm:w-80 transition-transform duration-300 select-none"
+            data-index="2"
+            style="transform: translate(180px, 0px) rotate(8deg) scale(0.9)"
+          >
+            <div class="h-72 overflow-hidden bg-editorial-dark mb-3">
+              <img
+                src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&q=80&w=700"
+                alt="City Lights"
+                class="w-full h-full object-cover pointer-events-none"
+              />
+            </div>
+            <p
+              class="font-serif italic text-center text-editorial-dark text-lg"
+            >
+              Midnight Luminescence
+            </p>
+            <span
+              class="block text-[9px] uppercase tracking-widest text-center text-editorial-muted mt-1"
+              >Couple &bull; 03</span
+            >
+          </div>
+        </div>
+        <div class="flex justify-center items-center space-x-6 mt-8">
+          <button
+            id="carousel-prev"
+            class="px-6 py-2.5 bg-editorial-dark text-editorial-bg text-xs uppercase tracking-widest rounded-full hover:bg-editorial-accent transition-colors"
+          >
+            &larr; Prev
+          </button>
+          <span
+            id="carousel-indicator"
+            class="text-xs uppercase tracking-widest text-editorial-muted"
+            >Card 2 of 3</span
+          >
+          <button
+            id="carousel-next"
+            class="px-6 py-2.5 bg-editorial-dark text-editorial-bg text-xs uppercase tracking-widest rounded-full hover:bg-editorial-accent transition-colors"
+          >
+            Next &rarr;
+          </button>
+        </div>
+      </section>
+
+      <!-- 6. HORIZONTAL CINEMATIC GALLERY -->
+      <section
+        id="horizontal-gallery"
+        class="py-28 bg-editorial-dark text-editorial-bg overflow-hidden relative"
+      >
+        <div
+          class="max-w-7xl mx-auto px-6 md:px-12 mb-12 flex justify-between items-end"
+        >
+          <div>
+            <span
+              class="text-xs uppercase tracking-[0.3em] text-editorial-gold block mb-2"
+              >Curated Sequence</span
+            >
+            <h2 class="font-serif text-4xl sm:text-6xl font-light">
+              Cinematic Moments
+            </h2>
+          </div>
+          <span
+            class="text-xs uppercase tracking-[0.2em] text-editorial-bg/50 hidden sm:block"
+            >Swipe or Scroll &rarr;</span
+          >
+        </div>
+
+        <div
+          id="horizontal-track-wrapper"
+          class="w-full overflow-x-auto scrollbar-none px-6 md:px-12"
+        >
+          <div id="horizontal-track" class="flex space-x-8 w-max pb-4">
+            <div
+              class="w-[300px] sm:w-[460px] flex-shrink-0 group cursor-pointer"
+              onclick="openLightbox('wedding1.png', 'Wedding', 'Weddings')"
+            >
+              <div
+                class="img-zoom-container rounded-lg overflow-hidden h-[500px] mb-4"
+              >
+                <img
+                  src="/wedding1.png"
+                  alt="Royal Mandap"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <h3
+                class="font-serif text-2xl text-editorial-bg group-hover:text-editorial-gold transition-colors"
+              >
+                The Grand Mandap
+              </h3>
+              <p
+                class="text-xs uppercase tracking-[0.2em] text-editorial-bg/50 mt-1"
+              >
+                Weddings
+              </p>
+            </div>
+
+            <div
+              class="w-[300px] sm:w-[460px] flex-shrink-0 group cursor-pointer"
+              onclick="
+                openLightbox('Haldi.png', 'The Yellows', 'Haldi Ceremony')
+              "
+            >
+              <div
+                class="img-zoom-container rounded-lg overflow-hidden h-[500px] mb-4"
+              >
+                <img
+                  src="Haldi.png"
+                  alt="Sunset Meadow"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <h3
+                class="font-serif text-2xl text-editorial-bg group-hover:text-editorial-gold transition-colors"
+              >
+                The Yellows
+              </h3>
+              <p
+                class="text-xs uppercase tracking-[0.2em] text-editorial-bg/50 mt-1"
+              >
+                Haldi Ceremony
+              </p>
+            </div>
+
+            <div
+              class="w-[300px] sm:w-[460px] flex-shrink-0 group cursor-pointer"
+              onclick="openLightbox('Couples.png', 'Couples Shoot', 'Couple')"
+            >
+              <div
+                class="img-zoom-container rounded-lg overflow-hidden h-[500px] mb-4"
+              >
+                <img
+                  src="/Couples.png"
+                  alt="Bridal Elegance"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <h3
+                class="font-serif text-2xl text-editorial-bg group-hover:text-editorial-gold transition-colors"
+              >
+                Candid
+              </h3>
+              <p
+                class="text-xs uppercase tracking-[0.2em] text-editorial-bg/50 mt-1"
+              >
+                Candid Shoot
+              </p>
+            </div>
+
+            <div
+              class="w-[300px] sm:w-[460px] flex-shrink-0 group cursor-pointer"
+              onclick="
+                openLightbox('preweding3.jpg', 'Couple Moments', 'Couple')
+              "
+            >
+              <div
+                class="img-zoom-container rounded-lg overflow-hidden h-[500px] mb-4"
+              >
+                <img
+                  src="/preweding3.jpg"
+                  alt="Nightfall Couple"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <h3
+                class="font-serif text-2xl text-editorial-bg group-hover:text-editorial-gold transition-colors"
+              >
+                Pure Moments
+              </h3>
+              <p
+                class="text-xs uppercase tracking-[0.2em] text-editorial-bg/50 mt-1"
+              >
+                Couple Photoshoot
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. ABOUT PHOTOGRAPHER SECTION -->
+      <section
+        id="about"
+        class="py-28 px-6 md:px-12 bg-editorial-card border-y border-editorial-dark/5"
+      >
+        <div
+          class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center"
+        >
+          <div class="lg:col-span-5 relative">
+            <div
+              class="absolute -top-6 -left-6 w-32 h-32 border border-editorial-gold/30 rounded-lg -z-10"
+            ></div>
+            <div
+              class="img-zoom-container rounded-lg overflow-hidden shadow-2xl magic-frame"
+              data-caption="Harshal Mahajan - Lead Photographer"
+            >
+              <img
+                src="/Stylish Sunglasses Studio Portrait.png"
+                alt="Harshal Mahajan - Photographer"
+                class="w-full h-[540px] object-cover grayscale hover:grayscale-0 transition-all duration-700"
+              />
+            </div>
+            <div
+              class="absolute -bottom-6 -right-6 bg-editorial-dark text-editorial-bg p-6 rounded-lg shadow-xl max-w-xs"
+            >
+              <p class="font-serif italic text-lg text-editorial-gold mb-2">
+                "Frame by frame, creating magic!"
+              </p>
+              <span
+                class="text-[10px] uppercase tracking-[0.3em] text-editorial-card/70"
+                >— Harshal Mahajan</span
+              >
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-6">
+            <span
+              class="text-xs uppercase tracking-[0.3em] text-editorial-gold block"
+              >The Visionary</span
+            >
+            <h2
+              class="font-serif text-4xl sm:text-6xl font-light leading-tight"
+            >
+              Meet Harshal Mahajan
+            </h2>
+            <p
+              class="text-editorial-muted text-base leading-relaxed font-light"
+            >
+              As the founder and creative eye behind
+              <strong>Smile Art Photography</strong>, Harshal Mahajan approaches
+              every wedding and celebration not just as an event, but as an
+              intimate cinematic journey. With a deep passion for storytelling,
+              light composition, and candid emotions, every frame is
+              meticulously crafted to endure the test of time.
+            </p>
+            <p
+              class="text-editorial-muted text-base leading-relaxed font-light"
+            >
+              Specializing in high-end wedding cinematography, editorial
+              portraits, and immersive couple photo stories, our philosophy is
+              rooted in authenticity and elegance.
+            </p>
+
+            <div
+              class="grid grid-cols-2 gap-6 pt-6 border-t border-editorial-dark/10"
+            >
+              <div>
+                <h4 class="font-serif text-xl font-normal mb-1">
+                  Cinematography & Stills
+                </h4>
+                <p class="text-xs text-editorial-muted leading-relaxed">
+                  Blending cinematic video reels with high-fashion stills.
+                </p>
+              </div>
+              <div>
+                <h4 class="font-serif text-xl font-normal mb-1">
+                  Editorial Editing
+                </h4>
+                <p class="text-xs text-editorial-muted leading-relaxed">
+                  Signature warm color grading and timeless monochrome artistry.
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-4">
+              <a
+                href="#contact"
+                class="inline-block px-8 py-4 bg-editorial-dark text-editorial-bg text-xs uppercase tracking-[0.2em] rounded-full hover:bg-editorial-accent transition-all duration-300"
+              >
+                Collaborate With Us
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. PORTFOLIO GALLERY ARCHIVE -->
+      <section id="portfolio" class="py-28 px-6 md:px-12 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+          <span class="text-xs uppercase tracking-[0.3em] text-editorial-gold"
+            >Visual Archive</span
+          >
+          <h2 class="font-serif text-4xl sm:text-6xl font-light">
+            The Portfolio Gallery
+          </h2>
+          <p class="text-editorial-muted text-sm sm:text-base font-light">
+            Explore our curated collections spanning royal weddings, pre-wedding
+            romances, bridal editorial grace, and intimate celebrations.
+          </p>
+
+          <!-- Filter Tabs -->
+          <div
+            id="filter-container"
+            class="flex flex-wrap justify-center gap-2 sm:gap-4 pt-6"
+          >
+            <button
+              class="filter-btn active px-5 py-2 rounded-full text-xs uppercase tracking-[0.2em] bg-editorial-dark text-editorial-bg transition-all duration-300"
+              data-filter="all"
+            >
+              All Work
+            </button>
+            <button
+              class="filter-btn px-5 py-2 rounded-full text-xs uppercase tracking-[0.2em] bg-editorial-card text-editorial-dark hover:bg-editorial-dark hover:text-editorial-bg transition-all duration-300"
+              data-filter="weddings"
+            >
+              Weddings
+            </button>
+            <button
+              class="filter-btn px-5 py-2 rounded-full text-xs uppercase tracking-[0.2em] bg-editorial-card text-editorial-dark hover:bg-editorial-dark hover:text-editorial-bg transition-all duration-300"
+              data-filter="pre-weddings"
+            >
+              Pre-Weddings
+            </button>
+            <button
+              class="filter-btn px-5 py-2 rounded-full text-xs uppercase tracking-[0.2em] bg-editorial-card text-editorial-dark hover:bg-editorial-dark hover:text-editorial-bg transition-all duration-300"
+              data-filter="bridal"
+            >
+              Bridal
+            </button>
+            <button
+              class="filter-btn px-5 py-2 rounded-full text-xs uppercase tracking-[0.2em] bg-editorial-card text-editorial-dark hover:bg-editorial-dark hover:text-editorial-bg transition-all duration-300"
+              data-filter="couple"
+            >
+              Couple
+            </button>
+            <button
+              class="filter-btn px-5 py-2 rounded-full text-xs uppercase tracking-[0.2em] bg-editorial-card text-editorial-dark hover:bg-editorial-dark hover:text-editorial-bg transition-all duration-300"
+              data-filter="celebrations"
+            >
+              Celebrations
+            </button>
+          </div>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div
+          id="gallery-grid"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+        >
+          <div
+            class="gallery-item cursor-pointer group magic-frame"
+            data-category="weddings"
+            data-caption="Traditional Wedding Vows"
+            onclick="
+              openLightbox(
+                'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&q=80&w=1200',
+                'Traditional Wedding Vows',
+                'Weddings',
+              )
+            "
+          >
+            <div
+              class="img-zoom-container rounded-lg overflow-hidden h-[420px] mb-3 shadow-md"
+            >
+              <img
+                src="/Prewedding1.jpg"
+                alt="Traditional Wedding Vows"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div class="flex justify-between items-center">
+              <h4
+                class="font-serif text-xl group-hover:text-editorial-accent transition-colors"
+              >
+                Traditional Vows
+              </h4>
+              <span
+                class="text-[10px] uppercase tracking-[0.2em] text-editorial-gold"
+                >Weddings</span
+              >
+            </div>
+          </div>
+
+          <div
+            class="gallery-item cursor-pointer group magic-frame"
+            data-category="pre-weddings"
+            data-caption="Mountain Horizon Romance"
+            onclick="
+              openLightbox(
+                'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=1200',
+                'Mountain Horizon Romance',
+                'Pre-Weddings',
+              )
+            "
+          >
+            <div
+              class="img-zoom-container rounded-lg overflow-hidden h-[420px] mb-3 shadow-md"
+            >
+              <img
+                src="mountain.jpg"
+                alt="Mountain Horizon Romance"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div class="flex justify-between items-center">
+              <h4
+                class="font-serif text-xl group-hover:text-editorial-accent transition-colors"
+              >
+                Mountain Horizon
+              </h4>
+              <span
+                class="text-[10px] uppercase tracking-[0.2em] text-editorial-gold"
+                >Pre-Weddings</span
+              >
+            </div>
+          </div>
+
+          <div
+            class="gallery-item cursor-pointer group magic-frame"
+            data-category="bridal"
+            data-caption="Bridal Radiance in Silk"
+            onclick="
+              openLightbox(
+                'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=1200',
+                'Bridal Radiance in Silk',
+                'Bridal',
+              )
+            "
+          >
+            <div
+              class="img-zoom-container rounded-lg overflow-hidden h-[420px] mb-3 shadow-md"
+            >
+              <img
+                src="/silk.jpg"
+                alt="Bridal Radiance in Silk"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div class="flex justify-between items-center">
+              <h4
+                class="font-serif text-xl group-hover:text-editorial-accent transition-colors"
+              >
+                Radiance in Silk
+              </h4>
+              <span
+                class="text-[10px] uppercase tracking-[0.2em] text-editorial-gold"
+                >Bridal</span
+              >
+            </div>
+          </div>
+
+          <div
+            class="gallery-item cursor-pointer group magic-frame"
+            data-category="couple"
+            data-caption="Intimate City Lights Couple Shoot"
+            onclick="
+              openLightbox(
+                'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&q=80&w=1200',
+                'Intimate City Lights Couple Shoot',
+                'Couple',
+              )
+            "
+          >
+            <div
+              class="img-zoom-container rounded-lg overflow-hidden h-[420px] mb-3 shadow-md"
+            >
+              <img
+                src="prewedding2.jpg"
+                alt="Intimate City Lights Couple Shoot"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div class="flex justify-between items-center">
+              <h4
+                class="font-serif text-xl group-hover:text-editorial-accent transition-colors"
+              >
+                City Lights Romance
+              </h4>
+              <span
+                class="text-[10px] uppercase tracking-[0.2em] text-editorial-gold"
+                >Couple</span
+              >
+            </div>
+          </div>
+
+          <div
+            class="gallery-item cursor-pointer group magic-frame"
+            data-category="celebrations"
+            data-caption="Grand Engagement Celebration"
+            onclick="
+              openLightbox(
+                'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=1200',
+                'Grand Engagement Celebration',
+                'Celebrations',
+              )
+            "
+          >
+            <div
+              class="img-zoom-container rounded-lg overflow-hidden h-[420px] mb-3 shadow-md"
+            >
+              <img
+                src="rings.jpg"
+                alt="Grand Engagement Celebration"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div class="flex justify-between items-center">
+              <h4
+                class="font-serif text-xl group-hover:text-editorial-accent transition-colors"
+              >
+                The Engagement Soirée
+              </h4>
+              <span
+                class="text-[10px] uppercase tracking-[0.2em] text-editorial-gold"
+                >Celebrations</span
+              >
+            </div>
+          </div>
+
+          <div
+            class="gallery-item cursor-pointer group magic-frame"
+            data-category="weddings"
+            data-caption="Sacred Rituals & Emotions"
+            onclick="
+              openLightbox(
+                'https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&q=80&w=1200',
+                'Sacred Rituals & Emotions',
+                'Weddings',
+              )
+            "
+          >
+            <div
+              class="img-zoom-container rounded-lg overflow-hidden h-[420px] mb-3 shadow-md"
+            >
+              <img
+                src="rituals.jpg"
+                alt="Sacred Rituals & Emotions"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div class="flex justify-between items-center">
+              <h4
+                class="font-serif text-xl group-hover:text-editorial-accent transition-colors"
+              >
+                Sacred Rituals
+              </h4>
+              <span
+                class="text-[10px] uppercase tracking-[0.2em] text-editorial-gold"
+                >Weddings</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. SIGNATURE 3D EXHIBITION MOMENT -->
+      <section
+        id="eternal-moment"
+        class="py-28 bg-editorial-dark text-editorial-bg relative overflow-hidden"
+      >
+        <div class="max-w-6xl mx-auto px-6 md:px-12 text-center mb-16">
+          <span
+            class="text-xs uppercase tracking-[0.3em] text-editorial-gold block mb-2"
+            >Signature 3D Moment</span
+          >
+          <h2 class="font-serif text-4xl sm:text-6xl font-light">
+            The Eternal 3D Frame
+          </h2>
+          <p class="text-editorial-bg/70 text-sm max-w-xl mx-auto font-light">
+            Multiple wedding photographs arranged in an exquisite 3D exhibition
+            composition.
+          </p>
+        </div>
+
+        <!-- <div class="max-w-5xl mx-auto px-6">
+          <div
+            id="eternal-frame-box"
+            class="relative w-full h-[320px] sm:h-[540px] rounded-2xl overflow-hidden shadow-2xl transition-all duration-700"
+          >
+            <img
+              src="Lotus Boat Romance.png"
+              alt="Eternal Frame"
+              class="w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-editorial-dark/80 via-editorial-dark/20 to-transparent flex flex-col justify-end p-8 sm:p-14"
+            >
+              <span
+                class="text-xs uppercase tracking-[0.3em] text-editorial-gold mb-2"
+                >Smile Art Signature Masterpiece</span
+              >
+              <h3
+                class="font-serif text-3xl sm:text-5xl font-light text-editorial-bg mb-3"
+              >
+                Where Memory Becomes Art
+              </h3>
+              <p
+                class="text-editorial-bg/80 text-sm sm:text-base font-light max-w-2xl"
+              >
+                Every shutter click by Harshal Mahajan freezes time,
+                transforming ephemeral emotions into eternal heirlooms.
+              </p>
+            </div>
+          </div>
+        </div> -->
+
+        <div class="max-w-5xl mx-auto px-6">
+          <div
+            id="eternal-frame-box"
+            class="relative w-full h-[320px] sm:h-[540px] rounded-2xl overflow-hidden shadow-2xl transition-all duration-700"
+          >
+            <!-- <video
+              src="/3d video.mp4"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="auto"
+              class="absolute inset-0 w-full h-full object-cover"
+            ></video> -->
+
+            <video
+              id="eternal-hover-video"
+              src="/3d video.mp4"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              class="absolute inset-0 w-full h-full object-cover"
+            ></video>
+
+            <!-- Gradient Overlay -->
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-editorial-dark/80 via-editorial-dark/20 to-transparent flex flex-col justify-end p-8 sm:p-14"
+            >
+              <span
+                class="text-xs uppercase tracking-[0.3em] text-editorial-gold mb-2"
+              >
+                Smile Art Signature Masterpiece
+              </span>
+
+              <h3
+                class="font-serif text-3xl sm:text-5xl font-light text-editorial-bg mb-3"
+              >
+                Where Memory Becomes Art
+              </h3>
+
+              <p
+                class="text-editorial-bg/80 text-sm sm:text-base font-light max-w-2xl"
+              >
+                Every shutter click by Harshal Mahajan freezes time,
+                transforming ephemeral emotions into eternal heirlooms.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. SERVICES SECTION -->
+      <section
+        id="services"
+        class="py-28 px-6 md:px-12 bg-editorial-card border-y border-editorial-dark/5"
+      >
+        <div class="max-w-7xl mx-auto">
+          <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+            <span class="text-xs uppercase tracking-[0.3em] text-editorial-gold"
+              >What We Offer</span
+            >
+            <h2 class="font-serif text-4xl sm:text-6xl font-light">
+              Cinematic Services
+            </h2>
+            <p class="text-editorial-muted text-sm sm:text-base font-light">
+              Tailored photography and cinematography packages designed with
+              meticulous attention to detail and artistic depth.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div
+              class="bg-editorial-bg p-8 rounded-lg border border-editorial-dark/5 flex flex-col justify-between hover:border-editorial-gold/50 transition-all duration-300"
+            >
+              <div>
+                <span
+                  class="font-serif italic text-3xl text-editorial-gold block mb-4"
+                  >01</span
+                >
+                <h3 class="font-serif text-2xl font-normal mb-3">
+                  Wedding Photography
+                </h3>
+                <p
+                  class="text-editorial-muted text-sm leading-relaxed mb-6 font-light"
+                >
+                  Comprehensive coverage of your auspicious wedding days,
+                  preserving candid laughter, tears, and grand rituals with
+                  editorial finesse.
+                </p>
+              </div>
+              <a
+                href="#contact"
+                class="text-xs uppercase tracking-[0.2em] text-editorial-dark font-medium inline-flex items-center group"
+              >
+                Enquire Service
+                <i
+                  class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"
+                ></i>
+              </a>
+            </div>
+
+            <div
+              class="bg-editorial-bg p-8 rounded-lg border border-editorial-dark/5 flex flex-col justify-between hover:border-editorial-gold/50 transition-all duration-300"
+            >
+              <div>
+                <span
+                  class="font-serif italic text-3xl text-editorial-gold block mb-4"
+                  >02</span
+                >
+                <h3 class="font-serif text-2xl font-normal mb-3">
+                  Pre-Wedding Photoshoots
+                </h3>
+                <p
+                  class="text-editorial-muted text-sm leading-relaxed mb-6 font-light"
+                >
+                  Romantic, story-driven cinematic sessions set against
+                  breathtaking landscapes or intimate urban aesthetics.
+                </p>
+              </div>
+              <a
+                href="#contact"
+                class="text-xs uppercase tracking-[0.2em] text-editorial-dark font-medium inline-flex items-center group"
+              >
+                Enquire Service
+                <i
+                  class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"
+                ></i>
+              </a>
+            </div>
+
+            <div
+              class="bg-editorial-bg p-8 rounded-lg border border-editorial-dark/5 flex flex-col justify-between hover:border-editorial-gold/50 transition-all duration-300"
+            >
+              <div>
+                <span
+                  class="font-serif italic text-3xl text-editorial-gold block mb-4"
+                  >03</span
+                >
+                <h3 class="font-serif text-2xl font-normal mb-3">
+                  Wedding Cinematography
+                </h3>
+                <p
+                  class="text-editorial-muted text-sm leading-relaxed mb-6 font-light"
+                >
+                  Feature-length cinematic wedding films and short teaser reels
+                  that capture the soul, voice, and rhythm of your celebration.
+                </p>
+              </div>
+              <a
+                href="#contact"
+                class="text-xs uppercase tracking-[0.2em] text-editorial-dark font-medium inline-flex items-center group"
+              >
+                Enquire Service
+                <i
+                  class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"
+                ></i>
+              </a>
+            </div>
+
+            <div
+              class="bg-editorial-bg p-8 rounded-lg border border-editorial-dark/5 flex flex-col justify-between hover:border-editorial-gold/50 transition-all duration-300"
+            >
+              <div>
+                <span
+                  class="font-serif italic text-3xl text-editorial-gold block mb-4"
+                  >04</span
+                >
+                <h3 class="font-serif text-2xl font-normal mb-3">
+                  Engagement Photography
+                </h3>
+                <p
+                  class="text-editorial-muted text-sm leading-relaxed mb-6 font-light"
+                >
+                  Documenting the beginning of your forever with elegant
+                  portraits and vibrant candid event coverage.
+                </p>
+              </div>
+              <a
+                href="#contact"
+                class="text-xs uppercase tracking-[0.2em] text-editorial-dark font-medium inline-flex items-center group"
+              >
+                Enquire Service
+                <i
+                  class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"
+                ></i>
+              </a>
+            </div>
+
+            <div
+              class="bg-editorial-bg p-8 rounded-lg border border-editorial-dark/5 flex flex-col justify-between hover:border-editorial-gold/50 transition-all duration-300"
+            >
+              <div>
+                <span
+                  class="font-serif italic text-3xl text-editorial-gold block mb-4"
+                  >05</span
+                >
+                <h3 class="font-serif text-2xl font-normal mb-3">
+                  Bridal & Couple Portraits
+                </h3>
+                <p
+                  class="text-editorial-muted text-sm leading-relaxed mb-6 font-light"
+                >
+                  High-fashion editorial portrait sessions celebrating the
+                  bride's attire and deep intimate bonds between couples.
+                </p>
+              </div>
+              <a
+                href="#contact"
+                class="text-xs uppercase tracking-[0.2em] text-editorial-dark font-medium inline-flex items-center group"
+              >
+                Enquire Service
+                <i
+                  class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"
+                ></i>
+              </a>
+            </div>
+
+            <div
+              class="bg-editorial-bg p-8 rounded-lg border border-editorial-dark/5 flex flex-col justify-between hover:border-editorial-gold/50 transition-all duration-300"
+            >
+              <div>
+                <span
+                  class="font-serif italic text-3xl text-editorial-gold block mb-4"
+                  >06</span
+                >
+                <h3 class="font-serif text-2xl font-normal mb-3">
+                  Events & Baby Showers
+                </h3>
+                <p
+                  class="text-editorial-muted text-sm leading-relaxed mb-6 font-light"
+                >
+                  Cherishing milestones and official celebrations with
+                  professional photo & video editing and pristine visual
+                  delivery.
+                </p>
+              </div>
+              <a
+                href="#contact"
+                class="text-xs uppercase tracking-[0.2em] text-editorial-dark font-medium inline-flex items-center group"
+              >
+                Enquire Service
+                <i
+                  class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"
+                ></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. INSTAGRAM SECTION -->
+      <section class="py-24 px-6 md:px-12 max-w-7xl mx-auto text-center">
+        <span
+          class="text-xs uppercase tracking-[0.3em] text-editorial-gold block mb-3"
+          >@smileart_photographyy</span
+        >
+        <h2 class="font-serif text-3xl sm:text-5xl font-light mb-8">
+          Follow Our Journey on Instagram
+        </h2>
+        <p
+          class="text-editorial-muted text-sm max-w-xl mx-auto mb-10 font-light"
+        >
+          "Frame by frame, creating magic!" Join our growing community of art
+          lovers and couples.
+        </p>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+          <a
+            href="https://www.instagram.com/smileart_photographyy/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="img-zoom-container rounded-lg overflow-hidden h-64 block magic-frame"
+            data-caption="Instagram Reel Highlight"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=500"
+              alt="IG Post"
+              class="w-full h-full object-cover"
+            />
+          </a>
+          <a
+            href="https://www.instagram.com/smileart_photographyy/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="img-zoom-container rounded-lg overflow-hidden h-64 block magic-frame"
+            data-caption="Wedding Day Candid"
+          >
+            <img
+              src="couple2.jpg"
+              alt="IG Post"
+              class="w-full h-full object-cover"
+            />
+          </a>
+          <a
+            href="https://www.instagram.com/smileart_photographyy/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="img-zoom-container rounded-lg overflow-hidden h-64 block magic-frame"
+            data-caption="Bridal Portraiture"
+          >
+            <img
+              src="Bride.png"
+              alt="IG Post"
+              class="w-full h-full object-cover"
+            />
+          </a>
+          <a
+            href="https://www.instagram.com/smileart_photographyy/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="img-zoom-container rounded-lg overflow-hidden h-64 block magic-frame"
+            data-caption="Pre-Wedding Magic"
+          >
+            <img
+              src="Couple3.jpg"
+              alt="IG Post"
+              class="w-full h-full object-cover"
+            />
+          </a>
+        </div>
+        <a
+          href="https://www.instagram.com/smileart_photographyy/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center space-x-2 text-xs uppercase tracking-[0.2em] px-8 py-4 bg-editorial-dark text-editorial-bg rounded-full hover:bg-editorial-accent transition-colors"
+        >
+          <i class="fab fa-instagram text-base"></i>
+          <span>Visit Instagram Profile</span>
+        </a>
+      </section>
+
+      <!-- 12. CONTACT & ENQUIRY FORM -->
+      <section
+        id="contact"
+        class="py-28 px-6 md:px-12 bg-editorial-dark text-editorial-bg relative overflow-hidden"
+      >
+        <div class="max-w-5xl mx-auto relative z-10">
+          <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+            <span class="text-xs uppercase tracking-[0.3em] text-editorial-gold"
+              >Get in Touch</span
+            >
+            <h2 class="font-serif text-4xl sm:text-6xl font-light">
+              Start Your Story
+            </h2>
+            <p class="text-editorial-bg/70 text-sm sm:text-base font-light">
+              Fill out the enquiry form below to check availability for your
+              wedding or celebration. We look forward to creating magic
+              together.
+            </p>
+          </div>
+
+          <form
+            id="enquiry-form"
+            class="space-y-6 bg-editorial-card/5 p-8 sm:p-12 rounded-2xl border border-editorial-bg/10 backdrop-blur-sm"
+          >
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label
+                  class="block text-xs uppercase tracking-[0.2em] text-editorial-gold mb-2"
+                  >Your Name *</label
+                >
+                <input
+                  type="text"
+                  id="form-name"
+                  required
+                  class="w-full bg-editorial-bg/10 border border-editorial-bg/20 rounded-lg px-4 py-3 text-editorial-bg placeholder-editorial-bg/30 focus:outline-none focus:border-editorial-gold transition-colors text-sm"
+                  placeholder="e.g. Ananya & Rohan"
+                />
+              </div>
+              <div>
+                <label
+                  class="block text-xs uppercase tracking-[0.2em] text-editorial-gold mb-2"
+                  >Email Address *</label
+                >
+                <input
+                  type="email"
+                  id="form-email"
+                  required
+                  class="w-full bg-editorial-bg/10 border border-editorial-bg/20 rounded-lg px-4 py-3 text-editorial-bg placeholder-editorial-bg/30 focus:outline-none focus:border-editorial-gold transition-colors text-sm"
+                  placeholder="you@example.com"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label
+                  class="block text-xs uppercase tracking-[0.2em] text-editorial-gold mb-2"
+                  >Phone Number *</label
+                >
+                <input
+                  type="tel"
+                  id="form-phone"
+                  required
+                  class="w-full bg-editorial-bg/10 border border-editorial-bg/20 rounded-lg px-4 py-3 text-editorial-bg placeholder-editorial-bg/30 focus:outline-none focus:border-editorial-gold transition-colors text-sm"
+                  placeholder="+91 XXXXX XXXXX"
+                />
+              </div>
+              <div>
+                <label
+                  class="block text-xs uppercase tracking-[0.2em] text-editorial-gold mb-2"
+                  >Event Type *</label
+                >
+                <select
+                  id="form-service"
+                  required
+                  class="w-full bg-[#1C1A17] border border-editorial-bg/20 rounded-lg px-4 py-3 text-editorial-bg focus:outline-none focus:border-editorial-gold transition-colors text-sm"
+                >
+                  <option value="" disabled selected>
+                    Select Photography Service
+                  </option>
+                  <option value="Wedding Photography">
+                    Wedding Photography
+                  </option>
+                  <option value="Pre-Wedding Photography">
+                    Pre-Wedding Photography
+                  </option>
+                  <option value="Wedding Cinematography">
+                    Wedding Cinematography
+                  </option>
+                  <option value="Engagement Photography">
+                    Engagement Photography
+                  </option>
+                  <option value="Bridal Portraits">Bridal Portraits</option>
+                  <option value="Couple Photoshoot">Couple Photoshoot</option>
+                  <option value="Baby Shower / Celebration">
+                    Baby Shower / Celebration
+                  </option>
+                  <option value="Official Event">Official Event</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label
+                  class="block text-xs uppercase tracking-[0.2em] text-editorial-gold mb-2"
+                  >Event Date</label
+                >
+                <input
+                  type="date"
+                  id="form-date"
+                  class="w-full bg-editorial-bg/10 border border-editorial-bg/20 rounded-lg px-4 py-3 text-editorial-bg focus:outline-none focus:border-editorial-gold transition-colors text-sm"
+                />
+              </div>
+              <div>
+                <label
+                  class="block text-xs uppercase tracking-[0.2em] text-editorial-gold mb-2"
+                  >Event Location</label
+                >
+                <input
+                  type="text"
+                  id="form-location"
+                  class="w-full bg-editorial-bg/10 border border-editorial-bg/20 rounded-lg px-4 py-3 text-editorial-bg placeholder-editorial-bg/30 focus:outline-none focus:border-editorial-gold transition-colors text-sm"
+                  placeholder="City, Venue or Resort"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label
+                class="block text-xs uppercase tracking-[0.2em] text-editorial-gold mb-2"
+                >Your Vision & Message</label
+              >
+              <textarea
+                id="form-message"
+                rows="4"
+                class="w-full bg-editorial-bg/10 border border-editorial-bg/20 rounded-lg px-4 py-3 text-editorial-bg placeholder-editorial-bg/30 focus:outline-none focus:border-editorial-gold transition-colors text-sm"
+                placeholder="Tell us about your celebration, guest count, and vision..."
+              ></textarea>
+            </div>
+
+            <div class="text-center pt-4">
+              <button
+                type="submit"
+                class="w-full sm:w-auto px-10 py-4 bg-editorial-gold text-editorial-dark font-medium text-xs uppercase tracking-[0.25em] rounded-full hover:bg-editorial-bg transition-all duration-300 shadow-lg"
+              >
+                Submit Enquiry
+              </button>
+            </div>
+
+            <div
+              id="form-feedback"
+              class="hidden text-center p-4 rounded-lg bg-editorial-gold/20 text-editorial-gold text-sm tracking-wide"
+            ></div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer
+      class="bg-editorial-dark text-editorial-bg/70 py-16 px-6 md:px-12 border-t border-editorial-bg/10"
+    >
+      <div
+        class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-12"
+      >
+        <div class="space-y-4 md:col-span-2">
+          <span
+            class="font-serif text-2xl tracking-wide text-editorial-bg block"
+            >SMILE ART PHOTOGRAPHY</span
+          >
+          <p class="font-serif italic text-editorial-gold text-lg">
+            "Frame by frame, creating magic!"
+          </p>
+          <p class="text-xs text-editorial-bg/50 max-w-sm leading-relaxed">
+            Led by Harshal Mahajan. Specializing in high-end wedding
+            cinematography, editorial photography, and unforgettable romantic
+            stories.
+          </p>
+        </div>
+
+        <div>
+          <h4
+            class="text-xs uppercase tracking-[0.3em] text-editorial-gold mb-4"
+          >
+            Navigation
+          </h4>
+          <ul class="space-y-2 text-sm font-light">
+            <li>
+              <a href="#home" class="hover:text-editorial-bg transition-colors"
+                >Home</a
+              >
+            </li>
+            <li>
+              <a href="#story" class="hover:text-editorial-bg transition-colors"
+                >Storytelling</a
+              >
+            </li>
+            <!-- <li>
+              <a
+                href="#polaroids"
+                class="hover:text-editorial-bg transition-colors"
+                >3D Carousel</a
+              >
+            </li> -->
+            <!-- <li>
+              <a
+                href="#horizontal-gallery"
+                class="hover:text-editorial-bg transition-colors"
+                >Cinematic Gallery</a
+              >
+            </li> -->
+            <li>
+              <a
+                href="#portfolio"
+                class="hover:text-editorial-bg transition-colors"
+                >Gallery</a
+              >
+            </li>
+            <li>
+              <a
+                href="#contact"
+                class="hover:text-editorial-bg transition-colors"
+                >Enquiry & Contact</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4
+            class="text-xs uppercase tracking-[0.3em] text-editorial-gold mb-4"
+          >
+            Connect
+          </h4>
+          <ul class="space-y-2 text-sm font-light">
+            <li>
+              <a
+                href="https://www.instagram.com/smileart_photographyy/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-editorial-bg transition-colors"
+              >
+                <i class="fab fa-instagram mr-2"></i> Instagram
+              </a>
+            </li>
+            <li class="text-xs text-editorial-bg/40 pt-2">
+              Professional Photography & Cinematography
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div
+        class="max-w-7xl mx-auto pt-8 border-t border-editorial-bg/10 flex flex-col sm:flex-row items-center justify-between text-xs text-editorial-bg/40"
+      >
+        <p>
+          &copy; 2026 Smile Art Photography by Harshal Mahajan. All Rights
+          Reserved.
+        </p>
+        <!-- <p class="mt-4 sm:mt-0 uppercase tracking-widest text-[10px]">
+          Immersive 3D Editorial Design
+        </p> -->
+      </div>
+    </footer>
+
+    <!-- LIGHTBOX MODAL -->
+    <div
+      id="lightbox"
+      class="fixed inset-0 z-50 bg-editorial-dark/95 backdrop-blur-md hidden flex flex-col items-center justify-center p-4 sm:p-8"
+    >
+      <button
+        onclick="closeLightbox()"
+        class="absolute top-6 right-6 text-editorial-bg text-3xl hover:text-editorial-gold transition-colors focus:outline-none"
+        aria-label="Close Lightbox"
+      >
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="max-w-4xl max-h-[80vh] relative flex flex-col items-center">
+        <img
+          id="lightbox-img"
+          src=""
+          alt="Expanded View"
+          class="max-h-[70vh] max-w-full object-contain rounded-lg shadow-2xl mb-4"
+        />
+        <div class="text-center">
+          <span
+            id="lightbox-category"
+            class="text-[10px] uppercase tracking-[0.3em] text-editorial-gold block mb-1"
+          ></span>
+          <h3
+            id="lightbox-title"
+            class="font-serif text-2xl text-editorial-bg font-normal"
+          ></h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- THREE.JS, LENIS & GSAP UNIFIED IMMERSIVE 3D SCRIPT -->
+    <script>
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      const isTouchDevice =
+        "ontouchstart" in window || navigator.maxTouchPoints > 0;
+      let lenis = null;
+
+      // 1. Unified Lenis Smooth Scroll Setup
+      if (!isTouchDevice && !prefersReducedMotion) {
+        lenis = new Lenis({
+          duration: 1.1,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          direction: "vertical",
+          smooth: true,
+          mouseMultiplier: 1,
+          smoothTouch: false,
+        });
+
+        gsap.ticker.add((time) => {
+          lenis.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
+        lenis.on("scroll", ScrollTrigger.update);
+      }
+
+      // 2. Cinematic Intro Loader Sequence
+      window.addEventListener("load", () => {
+        const introScreen = document.getElementById("intro-screen");
+        const introTitle = document.getElementById("intro-title");
+        const introSubtitle = document.getElementById("intro-subtitle");
+        const introProgress = document.getElementById("intro-progress");
+
+        if (prefersReducedMotion) {
+          introScreen.style.display = "none";
+          return;
+        }
+
+        gsap.to(introProgress, {
+          width: "100%",
+          duration: 1.0,
+          ease: "power2.inOut",
+        });
+
+        gsap.to([introTitle, introSubtitle], {
+          y: 0,
+          opacity: 1,
+          duration: 0.8,
+          stagger: 0.15,
+          ease: "power3.out",
+          delay: 0.2,
+        });
+
+        setTimeout(() => {
+          gsap.to(introScreen, {
+            opacity: 0,
+            duration: 0.8,
+            ease: "power2.inOut",
+            onComplete: () => {
+              introScreen.style.display = "none";
+              initHeroAnimations();
+            },
+          });
+        }, 1400);
+      });
+
+      function initHeroAnimations() {
+        if (prefersReducedMotion) return;
+        gsap.from(".hero-heading", {
+          y: 40,
+          opacity: 0,
+          duration: 1,
+          ease: "power3.out",
+        });
+        gsap.from(".hero-sub", {
+          y: 25,
+          opacity: 0,
+          duration: 1,
+          delay: 0.15,
+          ease: "power3.out",
+        });
+        gsap.from(".hero-btns", {
+          y: 15,
+          opacity: 0,
+          duration: 0.8,
+          delay: 0.3,
+          ease: "power3.out",
+        });
+      }
+
+      // 3. Three.js WebGL 3D Hero Scene Implementation
+      let scene,
+        camera,
+        renderer,
+        planes = [];
+      let mouseX = 0,
+        mouseY = 0,
+        targetX = 0,
+        targetY = 0;
+
+      function initThreeJS() {
+        const container = document.getElementById("webgl-container");
+        if (!container) return;
+
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(
+          60,
+          window.innerWidth / window.innerHeight,
+          0.1,
+          1000,
+        );
+        camera.position.z = 5;
+
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        // Create floating 3D Image Planes with High Quality Wedding Textures
+        const textureLoader = new THREE.TextureLoader();
+        const imageUrls = [
+          "Prewedding1.jpg",
+          "Enghand.jpg",
+          "couple2.jpg",
+          "preweding3.jpg",
+        ];
+
+        const planeGeometry = new THREE.PlaneGeometry(1.6, 2.2, 32, 32);
+
+        imageUrls.forEach((url, i) => {
+          textureLoader.load(url, (texture) => {
+            const material = new THREE.MeshBasicMaterial({
+              map: texture,
+              side: THREE.DoubleSide,
+              transparent: true,
+              opacity: 0.85,
+            });
+            const mesh = new THREE.Mesh(planeGeometry, material);
+
+            // Position planes at different 3D depths and offsets
+            const angle = (i / imageUrls.length) * Math.PI * 2;
+            mesh.position.x = 2.2 + Math.cos(angle) * 1.2;
+            mesh.position.y = Math.sin(angle) * 0.8;
+            mesh.position.z = -i * 0.6;
+            mesh.rotation.y = -0.2 * (i + 1);
+
+            planes.push({
+              mesh,
+              initialX: mesh.position.x,
+              initialY: mesh.position.y,
+              depth: (i + 1) * 0.2,
+            });
+            scene.add(mesh);
+          });
+        });
+
+        // Mouse parallax tracking
+        window.addEventListener("mousemove", (event) => {
+          mouseX = (event.clientX / window.innerWidth) * 2 - 1;
+          mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
+        });
+
+        window.addEventListener("resize", onWindowResize);
+        animateThree();
+      }
+
+      function onWindowResize() {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      }
+
+      function animateThree() {
+        requestAnimationFrame(animateThree);
+
+        targetX += (mouseX - targetX) * 0.05;
+        targetY += (mouseY - targetY) * 0.05;
+
+        // Camera subtle parallax
+        camera.position.x = targetX * 0.5;
+        camera.position.y = targetY * 0.5;
+        camera.lookAt(scene.position);
+
+        // Float 3D planes smoothly
+        planes.forEach((item, index) => {
+          item.mesh.rotation.x = targetY * 0.2 * item.depth;
+          item.mesh.rotation.y = targetX * 0.2 * item.depth;
+          item.mesh.position.y =
+            item.initialY + Math.sin(Date.now() * 0.001 + index) * 0.1;
+        });
+
+        renderer.render(scene, camera);
+      }
+
+      // Initialize Three.js on DOM ready
+      if (!prefersReducedMotion) {
+        window.addEventListener("DOMContentLoaded", initThreeJS);
+      }
+
+      // 4. 3D Rotating Polaroid Carousel Mechanics
+      let currentPolaroidIndex = 1;
+      const polaroidItems = document.querySelectorAll(".polaroid-item");
+      const indicator = document.getElementById("carousel-indicator");
+
+      function updatePolaroidPositions() {
+        polaroidItems.forEach((item, idx) => {
+          const diff =
+            (idx - currentPolaroidIndex + polaroidItems.length) %
+            polaroidItems.length;
+          if (diff === 0) {
+            // Center active card
+            item.style.transform =
+              "translate(0px, -20px) rotate(0deg) scale(1)";
+            item.style.zIndex = "30";
+            item.style.opacity = "1";
+          } else if (diff === 1) {
+            // Right card
+            item.style.transform =
+              "translate(180px, 10px) rotate(8deg) scale(0.9)";
+            item.style.zIndex = "20";
+            item.style.opacity = "0.85";
+          } else {
+            // Left card
+            item.style.transform =
+              "translate(-180px, 10px) rotate(-8deg) scale(0.9)";
+            item.style.zIndex = "10";
+            item.style.opacity = "0.85";
+          }
+        });
+        if (indicator) {
+          indicator.textContent = `Card ${currentPolaroidIndex + 1} of ${polaroidItems.length}`;
+        }
+      }
+
+      document.getElementById("carousel-next").addEventListener("click", () => {
+        currentPolaroidIndex =
+          (currentPolaroidIndex + 1) % polaroidItems.length;
+        updatePolaroidPositions();
+      });
+
+      document.getElementById("carousel-prev").addEventListener("click", () => {
+        currentPolaroidIndex =
+          (currentPolaroidIndex - 1 + polaroidItems.length) %
+          polaroidItems.length;
+        updatePolaroidPositions();
+      });
+
+      updatePolaroidPositions();
+
+      // 5. ScrollTrigger 3D Storytelling Animations
+      if (!prefersReducedMotion) {
+        gsap.utils.toArray(".split-row").forEach((row) => {
+          const text = row.querySelector(".split-text");
+          const img = row.querySelector(".split-img");
+
+          ScrollTrigger.create({
+            trigger: row,
+            start: "top 80%",
+            onEnter: () => {
+              if (text) {
+                text.style.opacity = "1";
+                text.style.transform = "translate(0, 0)";
+              }
+              if (img) {
+                img.style.opacity = "1";
+                img.style.transform = "translate(0, 0)";
+              }
+            },
+          });
+        });
+
+        ScrollTrigger.create({
+          trigger: "#eternal-moment",
+          start: "top 70%",
+          end: "bottom 30%",
+          onEnter: () => {
+            gsap.to("#eternal-frame-box", {
+              scale: 1.03,
+              duration: 1.2,
+              ease: "power3.out",
+            });
+          },
+          onLeaveBack: () => {
+            gsap.to("#eternal-frame-box", {
+              scale: 1,
+              duration: 1.2,
+              ease: "power3.out",
+            });
+          },
+        });
+      }
+
+      // 6. Mobile Menu Logic
+      const menuToggle = document.getElementById("menu-toggle");
+      const menuClose = document.getElementById("menu-close");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
+
+      function toggleMobileMenu() {
+        const isOpen = mobileMenu.classList.contains("opacity-100");
+        if (isOpen) {
+          mobileMenu.classList.remove("opacity-100", "translate-y-0");
+          mobileMenu.classList.add(
+            "opacity-0",
+            "pointer-events-none",
+            "translate-y-4",
+          );
+          document.body.style.overflow = "auto";
+        } else {
+          mobileMenu.classList.remove(
+            "opacity-0",
+            "pointer-events-none",
+            "translate-y-4",
+          );
+          mobileMenu.classList.add("opacity-100", "translate-y-0");
+          document.body.style.overflow = "hidden";
+        }
+      }
+
+      menuToggle.addEventListener("click", toggleMobileMenu);
+      menuClose.addEventListener("click", toggleMobileMenu);
+      mobileNavLinks.forEach((link) =>
+        link.addEventListener("click", toggleMobileMenu),
+      );
+
+      // 7. Header Scroll Effect
+      const header = document.getElementById("site-header");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 40) {
+          header.classList.add("py-3", "shadow-sm");
+          header.classList.remove("py-5");
+        } else {
+          header.classList.remove("py-3", "shadow-sm");
+          header.classList.add("py-5");
+        }
+      });
+
+      // 8. Portfolio Filtering
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const galleryItems = document.querySelectorAll(".gallery-item");
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach((b) => {
+            b.classList.remove("bg-editorial-dark", "text-editorial-bg");
+            b.classList.add("bg-editorial-card", "text-editorial-dark");
+          });
+          btn.classList.remove("bg-editorial-card", "text-editorial-dark");
+          btn.classList.add("bg-editorial-dark", "text-editorial-bg");
+
+          const filterValue = btn.getAttribute("data-filter");
+
+          galleryItems.forEach((item) => {
+            const itemCat = item.getAttribute("data-category");
+            if (filterValue === "all" || itemCat === filterValue) {
+              item.style.display = "block";
+              if (!prefersReducedMotion)
+                gsap.to(item, { opacity: 1, scale: 1, duration: 0.3 });
+            } else {
+              if (!prefersReducedMotion) {
+                gsap.to(item, {
+                  opacity: 0,
+                  scale: 0.95,
+                  duration: 0.2,
+                  onComplete: () => {
+                    item.style.display = "none";
+                  },
+                });
+              } else {
+                item.style.display = "none";
+              }
+            }
+          });
+        });
+      });
+
+      // 9. Lightbox Functions
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+      const lightboxTitle = document.getElementById("lightbox-title");
+      const lightboxCategory = document.getElementById("lightbox-category");
+
+      function openLightbox(imgSrc, title, category) {
+        lightboxImg.src = imgSrc;
+        lightboxTitle.textContent = title;
+        lightboxCategory.textContent = category;
+        lightbox.classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+        if (!prefersReducedMotion) {
+          gsap.fromTo(lightbox, { opacity: 0 }, { opacity: 1, duration: 0.25 });
+        }
+      }
+
+      function closeLightbox() {
+        if (!prefersReducedMotion) {
+          gsap.to(lightbox, {
+            opacity: 0,
+            duration: 0.2,
+            onComplete: () => {
+              lightbox.classList.add("hidden");
+              document.body.style.overflow = "auto";
+              lightboxImg.src = "";
+            },
+          });
+        } else {
+          lightbox.classList.add("hidden");
+          document.body.style.overflow = "auto";
+          lightboxImg.src = "";
+        }
+      }
+
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) {
+          closeLightbox();
+        }
+      });
+
+      // 10. Enquiry Form Validation & Success Feedback
+      const enquiryForm = document.getElementById("enquiry-form");
+      const formFeedback = document.getElementById("form-feedback");
+
+      enquiryForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("form-name").value;
+        const service = document.getElementById("form-service").value;
+
+        formFeedback.classList.remove("hidden");
+        formFeedback.textContent = `Thank you, ${name}! Your enquiry for ${service} has been received successfully. Harshal Mahajan will review your vision and get back to you shortly.`;
+        enquiryForm.reset();
+
+        setTimeout(() => {
+          formFeedback.scrollIntoView({ behavior: "smooth" });
+        }, 200);
+      });
+
+      // Eternal 3D Video Hover Play
+      const eternalVideo = document.getElementById("eternal-hover-video");
+      const eternalBox = document.getElementById("eternal-frame-box");
+
+      if (eternalVideo && eternalBox) {
+        eternalBox.addEventListener("mouseenter", () => {
+          eternalVideo.play();
+        });
+
+        eternalBox.addEventListener("mouseleave", () => {
+          eternalVideo.pause();
+          eternalVideo.currentTime = 0;
+        });
+      }
+    </script>
+
+    <!-- Marquee Animation Keyframes -->
+    <style>
+      @keyframes marquee {
+        0% {
+          transform: translateX(0%);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+    </style>
+  </body>
+</html>
